@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11131b">
+  <title>My Novel Library</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Home">
+        <span class="brand-mark">✦</span>
+        <span class="brand-name">NOVEL<span>NOOK</span></span>
+      </a>
+      <p class="side-label">LIBRARY</p>
+      <nav class="side-nav">
+        <button class="nav-link active" data-filter="all"><span>▦</span> All novels</button>
+        <button class="nav-link" data-filter="reading"><span>◷</span> Currently reading</button>
+        <button class="nav-link" data-filter="completed"><span>✓</span> Completed</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-note"><span class="note-icon">✧</span>
+          <p>Your personal corner for stories.</p>
+        </div>
+        <span class="version">PERSONAL LIBRARY · 1.0</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menuButton" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">MY LIBRARY <span>/</span> <b id="currentSection">ALL NOVELS</b></div>
+        <div class="top-actions">
+          <button class="icon-button" id="themeButton" aria-label="Toggle theme" title="Toggle theme">☼</button>
+          <div class="avatar" title="Your profile">N</div>
+        </div>
+      </header>
+
+      <section class="welcome">
+        <div>
+          <!-- EDIT: Change the heading and intro text to personalize your homepage. -->
+          <p class="eyebrow">WELCOME TO YOUR LIBRARY</p>
+          <h1>Your next favorite<br><span>story awaits.</span></h1>
+          <p class="welcome-copy">A quiet place to keep the novels you're reading.</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true"><span class="art-orbit"></span><span class="art-star">✦</span><span
+            class="art-book">▤</span></div>
+      </section>
+
+      <section class="toolbar">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR COLLECTION</p>
+            <h2 id="sectionTitle">All novels <span id="novelCount">0</span></h2>
+          </div>
+        </div>
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search novels..."
+            aria-label="Search novels"><kbd>⌘ K</kbd></label>
+      </section>
+
+      <section id="novelGrid" class="novel-grid" aria-live="polite"></section>
+      <section id="emptyState" class="empty-state">
+        <div class="empty-icon">▤</div>
+        <h3>Your shelf is waiting</h3>
+        <p>You haven't added any novels yet. Add your first novel in <code>script.js</code> when you're ready.</p>
+      </section>
+      <footer class="footer">MADE FOR YOUR STORIES <span>✦</span></footer>
+    </main>
+  </div>
+
+  <!-- Reader overlay: chapter list and reading area are created by JavaScript. -->
+  <div class="reader-overlay" id="readerOverlay" aria-hidden="true">
+    <div class="reader-panel">
+      <header class="reader-topbar">
+        <button class="icon-button" id="closeReader" aria-label="Close reader">←</button>
+        <div class="reader-book-title" id="readerBookTitle">Novel title</div>
+        <button class="icon-button" id="readerThemeButton" aria-label="Toggle reading theme">◐</button>
+      </header>
+      <div class="reader-layout">
+        <aside class="chapter-sidebar">
+          <p class="eyebrow">TABLE OF CONTENTS</p>
+          <h3 id="chapterListTitle">Chapters</h3>
+          <div id="chapterList" class="chapter-list"></div>
+        </aside>
+        <article class="reading-area" id="readingArea">
+          <div class="reading-meta" id="readingMeta"></div>
+          <h1 id="readingChapterTitle">Choose a chapter</h1>
+          <div class="reading-progress">
+            <div id="readingProgressFill"></div>
+          </div>
+          <p class="progress-label"><span id="progressPercent">0%</span> <span>CHAPTER PROGRESS</span></p>
+          <div class="chapter-content" id="chapterContent"></div>
+          <div class="reader-bottom">
+            <button class="reader-nav-button" id="previousChapter">← Previous</button>
+            <button class="reader-nav-button next" id="nextChapter">Next chapter →</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
